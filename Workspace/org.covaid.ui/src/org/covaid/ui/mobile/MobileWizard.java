@@ -20,7 +20,7 @@ import org.condast.commons.number.NumberUtils;
 import org.condast.commons.parser.AbstractResourceParser;
 import org.condast.commons.parser.IResourceParser;
 import org.condast.commons.parser.IResourceParser.Functions;
-import org.condast.commons.preferences.config.Config;
+import org.condast.commons.project.IConfig;
 import org.condast.commons.strings.StringStyler;
 import org.condast.commons.strings.StringUtils;
 import org.condast.commons.ui.widgets.xy.AbstractMultiXYGraph;
@@ -197,7 +197,7 @@ public class MobileWizard extends Composite {
 	private CanvasController controller;
 	
 	private IMobile<Date> mobile;
-	private Config config;
+	private IConfig config;
 
 	private Map<IPoint,LocationData> hubs;	
 	
@@ -312,9 +312,9 @@ public class MobileWizard extends Composite {
 	 * @param parent
 	 * @param style
 	 */
-	public MobileWizard(Composite parent, int style) {
+	public MobileWizard(Composite parent, int style, IConfig config) {
 		super(parent, style | SWT.NO_SCROLL);
-		config = Config.getInstance();
+		this.config = config;
 		this.link = Links.DOWNLOAD;
 		createPage(parent, style | SWT.NO_SCROLL);
 		this.browser.addListener(SWT.Show, new ClientListener("var handleEvent = function( event ){\r\n" + 

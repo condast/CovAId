@@ -6,7 +6,7 @@ import java.util.Collection;
 import org.condast.commons.data.user.ILoginUser;
 import org.condast.commons.jpa.authentication.core.AuthenticationEvent;
 import org.condast.commons.jpa.authentication.core.IAuthenticationListener;
-
+import org.condast.commons.project.IProjectFolderUtils;
 
 public class Dispatcher implements IAuthenticationListener{
 
@@ -17,6 +17,8 @@ public class Dispatcher implements IAuthenticationListener{
 	private ILoginUser user;
 	
 	private Collection<IAuthenticationListener> listeners;
+	
+	private IProjectFolderUtils utilities;
 
 	private Dispatcher() {
 		user = null;	
@@ -25,6 +27,14 @@ public class Dispatcher implements IAuthenticationListener{
 
 	public static Dispatcher getInstance(){
 		return service;
+	}
+
+	public IProjectFolderUtils getUtilities() {
+		return utilities;
+	}
+
+	public void setUtilities(IProjectFolderUtils utilities) {
+		this.utilities = utilities;
 	}
 
 	public void addListener( IAuthenticationListener listener ) {

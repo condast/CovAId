@@ -12,7 +12,7 @@ import org.condast.commons.Utils;
 import org.condast.commons.jpa.messaging.AbstractHttpRequest;
 import org.condast.commons.jpa.messaging.IHttpClientListener;
 import org.condast.commons.jpa.messaging.ResponseEvent;
-import org.condast.commons.preferences.config.Config;
+import org.condast.commons.project.IConfig;
 import org.condast.commons.strings.StringStyler;
 import org.condast.js.commons.session.AbstractSessionHandler;
 import org.condast.js.commons.session.SessionEvent;
@@ -105,7 +105,7 @@ public class FroggerComposite extends Composite {
 
 	private int timeStep;
 	
-	private Config config;
+	private IConfig config;
 	private WebClient client;
 	
 	private SessionHandler session;
@@ -180,9 +180,9 @@ public class FroggerComposite extends Composite {
 	 * @param parent
 	 * @param style
 	 */
-	public FroggerComposite(Composite parent, int style) {
+	public FroggerComposite(Composite parent, int style, IConfig config) {
 		super(parent, style | SWT.NO_SCROLL);
-		config = Config.getInstance();
+		this.config = config;
 		createPage(parent, style | SWT.NO_SCROLL);
 		this.started = false;
 		this.paused = false;

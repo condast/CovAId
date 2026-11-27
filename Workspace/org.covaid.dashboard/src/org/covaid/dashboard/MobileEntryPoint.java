@@ -3,6 +3,7 @@ package org.covaid.dashboard;
 import java.util.Locale;
 
 import org.condast.commons.strings.StringUtils;
+import org.covaid.dashboard.core.Dispatcher;
 import org.covaid.ui.mobile.MobileComposite;
 import org.eclipse.rap.rwt.RWT;
 import org.eclipse.rap.rwt.application.AbstractEntryPoint;
@@ -24,12 +25,14 @@ public class MobileEntryPoint extends AbstractEntryPoint {
 			String subscription = service.getParameter("id");
 			long subscriptionId = StringUtils.isEmpty(subscription)?0:Long.parseLong(subscription);
 			parent.setData( RWT.CUSTOM_VARIANT, S_COVAID );
-			Locale locale = new Locale( "nl", "NL" );
+			Locale locale = Locale.of( "nl", "NL" );
 			RWT.setLocale(locale);
 			RWT.getUISession().setLocale(locale);
 			Locale.setDefault( locale );
 	        parent.setLayout(new FillLayout());       
-	        MobileComposite root = new MobileComposite( parent, SWT.None );
+	        
+	        Dispatcher dispatcher = Dispatcher.getInstance();
+	        MobileComposite root = new MobileComposite( parent, SWT.None, dispatcher.getConfig() );
 	        root.setSubscriptionId(subscriptionId);
 			root.setData( RWT.CUSTOM_VARIANT, S_COVAID );
 			//ClientFileLoader loader = RWT.getClient().getService( ClientFileLoader.class );
@@ -38,12 +41,5 @@ public class MobileEntryPoint extends AbstractEntryPoint {
 		catch( Exception ex ){
 			ex.printStackTrace();
 		}
-	}
-	
-	
-	@Override
-	protected void finalize() throws Throwable {
-		//evc.setVesselService(null);
-		super.finalize();
 	}
 }

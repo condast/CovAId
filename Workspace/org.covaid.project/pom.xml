@@ -21,7 +21,7 @@
 
     <properties>
         <generics>P:/GitHub</generics>
- 		<maven.compiler.release>22</maven.compiler.release>		
+ 		<maven.compiler.release>21</maven.compiler.release>		
     	<tycho.version>5.0.4</tycho.version>
 		<bundle-name>org.covaid</bundle-name>
         <major.version>1.0.0</major.version>
@@ -104,7 +104,7 @@
                 <artifactId>target-platform-configuration</artifactId>
                 <version>${tycho.version}</version>
                 <configuration>
-                    <executionEnvironment>JavaSE-22</executionEnvironment>
+                    <executionEnvironment>JavaSE-21</executionEnvironment>
  					<pomDependencies>consider</pomDependencies>
 					<target>
 						<artifact>

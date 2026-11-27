@@ -58,6 +58,7 @@
         <setEntry value="javax.validation.api@default:default"/>
         <setEntry value="javax.ws.rs-api@default:default"/>
         <setEntry value="jaxb-api@default:default"/>
+        <setEntry value="mariadb-java-client@default:default"/>
         <setEntry value="org.apache.aries.spifly.dynamic.bundle@default:default"/>
         <setEntry value="org.apache.commons.commons-codec@default:default"/>
         <setEntry value="org.apache.commons.commons-fileupload@default:default"/>
@@ -162,6 +163,8 @@
         <setEntry value="wrapped.junit.junit@default:default"/>
     </setAttribute>
     <setAttribute key="selected_workspace_bundles">
+        <setEntry value="com.condast.authentication@default:default"/>
+        <setEntry value="com.condast.core@default:default"/>
         <setEntry value="nl.martijndwars.webpush@default:default"/>
         <setEntry value="org.condast.commons.data@default:default"/>
         <setEntry value="org.condast.commons.jpa.authentication.ui@default:default"/>
@@ -186,6 +189,7 @@
         <setEntry value="org.covaid.orientdb@default:default"/>
         <setEntry value="org.covaid.rest@default:default"/>
         <setEntry value="org.covaid.ui@default:default"/>
+        <setEntry value="org.javax.mail@default:default"/>
         <setEntry value="org.openlayer.map@default:default"/>
     </setAttribute>
     <booleanAttribute key="show_selected_only" value="false"/>

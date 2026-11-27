@@ -14,7 +14,8 @@ import java.util.Properties;
 import javax.persistence.EntityManagerFactory;
 
 import org.condast.commons.data.plane.IField;
-import org.condast.commons.project.ProjectFolderUtils;
+import org.condast.commons.project.IConfigProvider;
+import org.condast.commons.project.IProjectFolderUtils;
 import org.covaid.core.def.IMobile;
 import org.covaid.core.doctor.DoctorDataEvent;
 import org.covaid.core.doctor.IDoctorDataListener;
@@ -50,6 +51,8 @@ public class Dispatcher extends AbstractPersistenceService implements IDoctorDat
 	
 	private Properties config;
 	
+	private IConfigProvider configProvider;
+	
 	private Collection<IDoctorDataListener> listeners;
 	
 	private Dispatcher() {
@@ -66,10 +69,18 @@ public class Dispatcher extends AbstractPersistenceService implements IDoctorDat
 		return config;
 	}
 
+	public IConfigProvider getConfigProvider() {
+		return configProvider;
+	}
+
+	public void setConfigProvider(IConfigProvider configProvider) {
+		this.configProvider = configProvider;
+	}
+
 	public void addMobile( IMobile<Date> mobile ) {
 		this.mobiles.put(mobile.getIdentifier(), mobile);
 	}
-
+	
 	public void removeMobile( String identifier ) {
 		this.mobiles.remove( identifier );
 	}
@@ -85,7 +96,8 @@ public class Dispatcher extends AbstractPersistenceService implements IDoctorDat
 
 	@Override
 	protected Map<String, String> onPrepareManager() {
-		File dir = new File( ProjectFolderUtils.getDefaultUserDir( Activator.BUNDLE_ID));
+		IProjectFolderUtils utils = this.configProvider.getUtilities();
+		File dir = new File( utils.getDefaultUserDir( Activator.BUNDLE_ID));
 		dir.setReadable(true);
 		dir.setWritable(true);
 		try {

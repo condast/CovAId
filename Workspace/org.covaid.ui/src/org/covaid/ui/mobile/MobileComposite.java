@@ -7,6 +7,7 @@ import java.util.Date;
 import java.util.Timer;
 import java.util.TimerTask;
 
+import org.condast.commons.project.IConfig;
 import org.condast.js.commons.utils.AuthenticationData;
 import org.covaid.core.mobile.IMobileRegistration;
 import org.covaid.ui.frogger.FroggerComposite;
@@ -46,13 +47,13 @@ public class MobileComposite extends Composite {
 	 * @param parent
 	 * @param style
 	 */
-	public MobileComposite(Composite parent, int style) {
+	public MobileComposite(Composite parent, int style, IConfig config ) {
 		super(parent, style);
 		setLayout(new GridLayout(4, true));
 		
-		wizard = new MobileWizard(this, SWT.BORDER);
+		wizard = new MobileWizard(this, SWT.BORDER, config);
 		wizard.setLayoutData(new GridData(SWT.FILL, SWT.FILL, false, true, 1, 1));
-		froggerComposite = new FroggerComposite(this, SWT.NONE);
+		froggerComposite = new FroggerComposite(this, SWT.NONE, config);
 		froggerComposite.setInput( new AuthenticationData( 0l, 0l, null ));
 		froggerComposite.setLayoutData(new GridData(SWT.FILL, SWT.FILL, true, true, 3, 1));
 		froggerComposite.addUpdateListener(updateListener);

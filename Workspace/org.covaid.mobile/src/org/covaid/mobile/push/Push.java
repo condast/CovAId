@@ -2,11 +2,13 @@ package org.covaid.mobile.push;
 
 import java.io.IOException;
 import java.util.Properties;
-import org.condast.commons.preferences.config.Config;
-import org.condast.commons.preferences.config.ConfigBuilder;
+
+import org.condast.commons.project.IConfig;
+import org.condast.commons.project.IConfigBuilder;
 import org.condast.js.push.core.AbstractPush;
 import org.condast.js.push.core.advice.Advice;
 import org.condast.js.push.core.advice.IAdvice;
+import org.covaid.mobile.core.Dispatcher;
 
 public class Push extends AbstractPush{
 
@@ -21,7 +23,8 @@ public class Push extends AbstractPush{
 	private Push() {
 		super( S_COVAID );
 		try {
-			properties = ConfigBuilder.getConfig(S_COVAID);
+			Dispatcher dispatcher = Dispatcher.getInstance();
+			properties = dispatcher.getConfigProvider().getConfig( S_COVAID);
 			super.setPublicKey(getPublicKey());
 			super.setPrivateKey(getPrivateKey());
 		} catch (Exception e) {
@@ -38,16 +41,17 @@ public class Push extends AbstractPush{
 	}
 
 	public String getPublicKey() {
-		String key = properties.getProperty(ConfigBuilder.Nodes.PUBLIC_KEY.name());
+		String key = properties.getProperty(IConfigBuilder.Nodes.PUBLIC_KEY.name());
 		return key;
 	}
 
 	public String getPrivateKey() {
-		return properties.getProperty(ConfigBuilder.Nodes.PRIVATE_KEY.name());
+		return properties.getProperty(IConfigBuilder.Nodes.PRIVATE_KEY.name());
 	}
 
 	public String getServerContext( String service ) {
-		Config config = Config.getInstance();
+		Dispatcher dispatcher = Dispatcher.getInstance();
+		IConfig config = dispatcher.getConfigProvider().getConfiguration();
 		String serverContext = config.getServerContext();
 		return serverContext+ CONTEXT +"/" + service ;		
 	}

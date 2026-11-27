@@ -27,7 +27,7 @@ import org.osgi.service.component.annotations.ReferencePolicy;
 @Component(immediate = true)
 public class EntityManagerService extends AbstractEntityManagerFactoryService{
 
-	public static final String BUNDLE_ID = "com.condast.authentication";
+	public static final String BUNDLE_ID = "org.covaid.mobile";
 
 	Dispatcher service = Dispatcher.getInstance();
 

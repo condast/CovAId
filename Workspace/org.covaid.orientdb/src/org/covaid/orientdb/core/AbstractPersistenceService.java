@@ -6,7 +6,6 @@ import java.util.logging.Logger;
 
 import javax.persistence.EntityManager;
 import org.condast.commons.jpa.persistence.service.IPersistenceService;
-import org.condast.commons.project.ProjectFolderUtils;
 import org.condast.commons.service.IPersistencyServiceListener;
 import org.condast.commons.service.IPersistencyServiceListener.Services;
 import org.condast.commons.service.PersistencyServiceEvent;
@@ -20,7 +19,7 @@ import org.condast.commons.service.ServiceConnectionException;
  * @author keesp
  *
  */
-public abstract class AbstractPersistenceService implements IPersistenceService{
+public abstract class AbstractPersistenceService implements IPersistenceService<EntityManager>{
 
 	protected static final String S_BUNDLE_ID = "org.covaid.orientdb";
 	protected static final String S_COVAID_ID = "covaid";
@@ -98,7 +97,8 @@ public abstract class AbstractPersistenceService implements IPersistenceService{
 			return;	
 		try{
 			logger.info("CONNECTING Manager " + name );
-			File file = new File( ProjectFolderUtils.getDefaultUserDatabase(S_COVAID_ID, name));
+			Dispatcher dispatcher = Dispatcher.getInstance();
+			File file = new File( dispatcher.getUtilities().getDefaultUserDatabase(S_COVAID_ID, name));
 			file.setReadable(true);
 			file.setWritable(true);
 			source = file.toURI().toString();

@@ -11,12 +11,14 @@ Import-Package: com.google.gson;version="2.7.0",
  com.orientechnologies.orient.core.entity;version="2.2.37",
  com.orientechnologies.orient.object.jpa,
  javax.persistence;version="2.2.0",
+ javax.persistence.metamodel;version="[2.2.0,3.0.0)",
  javax.servlet;version="3.0.0",
  javax.ws.rs;version="2.0.1",
  javax.ws.rs.core;version="2.0.1",
  nl.martijndwars.webpush.core,
  org.condast.commons,
  org.condast.commons.i18n,
+ org.condast.commons.jpa.persistence,
  org.condast.commons.jpa.persistence.service,
  org.condast.commons.jpa.rest,
  org.condast.commons.messaging.push,
@@ -39,4 +41,4 @@ Import-Package: com.google.gson;version="2.7.0",
 Bundle-ActivationPolicy: lazy
 Export-Package: org.covaid.rest.core
 Service-Component: OSGI-INF/org.covaid.rest.RestServlet.xml,
- OSGI-INF/org.covaid.rest.entity.service.xml
+ OSGI-INF/org.covaid.rest.persistence.EntityManagerService.xml

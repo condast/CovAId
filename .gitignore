@@ -3,6 +3,7 @@ bin/
 target/
 .settings/
 
+OSGI-INF/
 
 #Persistence
 persistence.xml

@@ -7,6 +7,8 @@ import java.util.TreeSet;
 import org.condast.commons.data.latlng.LatLng;
 import org.condast.commons.data.plane.Field;
 import org.condast.commons.data.plane.IField;
+import org.condast.commons.project.IConfig;
+import org.condast.commons.project.IConfigProvider;
 import org.condast.commons.strings.StringStyler;
 import org.covaid.core.data.DoctorData;
 import org.covaid.core.def.IFieldEnvironment;
@@ -54,6 +56,8 @@ public class Dispatcher implements IFieldProvider{
 		}
 	}
 
+	private IConfig config;
+	
 	private IFieldEnvironment environment;
 	
 	private IField field;
@@ -100,6 +104,14 @@ public class Dispatcher implements IFieldProvider{
 	
 	public static Dispatcher getInstance() {
 		return dispatcher;
+	}
+
+	public IConfig getConfig() {
+		return config;
+	}
+
+	public void setConfig(IConfig config) {
+		this.config = config;
 	}
 
 	@Override

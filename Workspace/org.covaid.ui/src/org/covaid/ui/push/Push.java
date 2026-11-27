@@ -3,8 +3,8 @@ package org.covaid.ui.push;
 import java.io.IOException;
 import java.util.Properties;
 
-import org.condast.commons.preferences.config.Config;
-import org.condast.commons.preferences.config.ConfigBuilder;
+import org.condast.commons.project.IConfig;
+import org.condast.commons.project.IConfigBuilder;
 import org.condast.js.push.core.AbstractPush;
 import org.condast.js.push.core.advice.Advice;
 import org.condast.js.push.core.advice.IAdvice;
@@ -15,18 +15,18 @@ public class Push extends AbstractPush{
 	private static String CONTEXT = "covaid/mobile";
 	private static final String S_PUSH = "push"; 
 
-	private Config config;
+	private IConfig config;
 	
-	private static Push push = new Push(); 
+	private static Push push = new Push( null); 
 	
 	private Properties properties;
 	
-	private Push() {
+	private Push( IConfig config) {
 		super( S_COVAID );
-		config = Config.getInstance();
-		ConfigBuilder builder = new ConfigBuilder();
-		builder.build();
-		properties = builder.getParsedUnit(S_COVAID);
+		this.config = config;
+		//ConfigBuilder builder = new ConfigBuilder();
+		//builder.build();
+		//properties = builder.getParsedUnit(S_COVAID);
 		super.setPublicKey(getPublicKey());
 		super.setPrivateKey(getPrivateKey());
 	}
@@ -40,11 +40,11 @@ public class Push extends AbstractPush{
 	}
 
 	public String getPublicKey() {
-		return properties.getProperty(ConfigBuilder.Nodes.PUBLIC_KEY.name());
+		return properties.getProperty(IConfigBuilder.Nodes.PUBLIC_KEY.name());
 	}
 
 	public String getPrivateKey() {
-		return properties.getProperty(ConfigBuilder.Nodes.PRIVATE_KEY.name());
+		return properties.getProperty(IConfigBuilder.Nodes.PRIVATE_KEY.name());
 	}
 
 	public String getServerContext( String service ) {

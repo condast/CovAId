@@ -6,7 +6,7 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
 import org.condast.commons.parser.AbstractResourceParser;
-import org.condast.commons.preferences.config.Config;
+import org.condast.commons.project.IConfig;
 import org.condast.commons.strings.StringStyler;
 import org.condast.js.push.core.AbstractPushServlet;
 import org.condast.js.push.core.IPushListener;
@@ -31,18 +31,17 @@ public class PushServlet extends AbstractPushServlet {
 		LOCAL,
 		HOME;	
 	}
-	private Config config;
 	
 	private Push push = Push.getInstance();
 	
 	public PushServlet() {
 		super( TITLE );
-		config = Config.getInstance();
 		this.addPushListener(push);
 	}
 	
 	@Override
 	protected String onSetContext(String context, String application, String service) {
+		IConfig config = Dispatcher.getInstance().getConfigProvider().getConfiguration();
 		String serverContext = config.getServerContext();
 		//serverContext = serverContext.replace("localhost", "192.168.178.41");
 		String path = null;

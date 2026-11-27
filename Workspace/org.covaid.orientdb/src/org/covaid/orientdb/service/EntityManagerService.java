@@ -8,8 +8,9 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.util.Map;
 
-import org.condast.commons.project.ProjectFolderUtils;
+import org.condast.commons.project.IProjectFolderUtils;
 import org.covaid.orientdb.Activator;
+import org.covaid.orientdb.core.Dispatcher;
 import org.covaid.orientdb.core.OrientClassHandler;
 import org.covaid.orientdb.object.IOrientEntityManagerFactory;
 import org.osgi.service.component.annotations.Component;
@@ -60,7 +61,8 @@ public class EntityManagerService implements IOrientEntityManagerFactory{
 	}
 
 	protected String createSource( String name ) {
-		File dir = new File( ProjectFolderUtils.getDefaultUserDir( Activator.BUNDLE_ID));
+		IProjectFolderUtils utils = Dispatcher.getInstance().getUtilities();
+		File dir = new File( utils.getDefaultUserDir( Activator.BUNDLE_ID));
 		dir.setReadable(true);
 		dir.setWritable(true);
 		try {
