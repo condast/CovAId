@@ -131,7 +131,7 @@ ToolItem:selected{
 ToolItem-DropDownIcon:hover,
 ToolItem-DropDownIcon.selected{
   border: none;
-  background-image: url( "/resources/down.png" );
+  background-image: url( "resources/down.png" );
 }
 
 Composite.navigation{
