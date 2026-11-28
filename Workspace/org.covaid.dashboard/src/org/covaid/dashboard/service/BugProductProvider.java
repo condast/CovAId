@@ -1,7 +1,7 @@
 package org.covaid.dashboard.service;
 
-import org.condast.commons.bugzilla.api.AbstractBugProductFactory;
-import org.condast.commons.bugzilla.api.IBugProduct;
+import org.condast.commons.jpa.bugzilla.api.AbstractBugProductFactory;
+import org.condast.commons.jpa.bugzilla.api.IBugProduct;
 import org.covaid.dashboard.Activator;
 import org.osgi.service.component.annotations.Component;
 

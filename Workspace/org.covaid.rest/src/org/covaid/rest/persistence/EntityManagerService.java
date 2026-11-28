@@ -67,7 +67,7 @@ public class EntityManagerService extends AbstractEntityManagerFactoryService{
 	@Override
 	protected void augmentProperties(Properties jdbcProperties) {
 		try {
-			this.credentialsProvider.augmentProperties(super.getPersistenceUnitName(), ICovaidContext.S_COVAID, jdbcProperties);
+			this.credentialsProvider.augmentProperties(super.getPersistenceUnitName(), ICovaidContext.S_COVAID_REST, jdbcProperties);
 
 			logger.fine("JDBC URL: " +
 					jdbcProperties.getProperty("javax.persistence.jdbc.url"));
